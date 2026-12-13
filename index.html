@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Horizon — Event Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <div>
+        <h1>Event Horizon</h1>
+        <p class="subtitle">Discover, schedule, and manage upcoming &amp; past events</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Add New Event Section -->
+    <section class="card form-section" aria-labelledby="add-event-heading">
+      <h2 id="add-event-heading">Add New Event</h2>
+
+      <form id="event-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="event-name">Event Name</label>
+            <input
+              type="text"
+              id="event-name"
+              name="eventName"
+              placeholder="e.g., Annual Tech Summit"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="event-date">Event Date</label>
+            <input
+              type="date"
+              id="event-date"
+              name="eventDate"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="event-description">Event Description</label>
+          <textarea
+            id="event-description"
+            name="eventDescription"
+            rows="3"
+            placeholder="Write a short description of the event..."
+            required
+          ></textarea>
+        </div>
+
+        <p id="form-warning" class="warning-message" role="alert" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-primary">Add Event</button>
+      </form>
+    </section>
+
+    <!-- Events List & Search Section -->
+    <section class="events-section" aria-labelledby="events-list-heading">
+      <div class="events-toolbar">
+        <h2 id="events-list-heading">Events List</h2>
+        <div class="search-box">
+          <label for="search-input" class="sr-only">Search events by name or date</label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search by name or date (YYYY-MM-DD)..."
+          />
+        </div>
+      </div>
+
+      <div id="events-container" class="events-grid">
+        <!-- Event cards will be dynamically rendered here via script.js -->
+      </div>
+
+      <p id="empty-state" class="empty-state" hidden>
+        No matching events found.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; <span id="current-year">2026</span> Simra Ismail. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
